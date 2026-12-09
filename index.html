@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 移动端适配：让页面宽度等于设备宽度，初始缩放为 1 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安逸成都——成都文旅宣传</title>
+  <!-- 样式与结构分离：CSS 独立文件 -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ ① 顶部导航区 ============ -->
+  <!-- header 使用 flex：主轴两端对齐(space-between)，侧轴垂直居中(center) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- 左侧 logo -->
+      <a class="logo" href="#top">
+        <span class="logo-mark">蓉</span>
+        <span class="logo-text">安逸成都</span>
+      </a>
+
+      <!-- 右侧导航菜单：内部也是 flex 横向排列 -->
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#banner">首页</a>
+        <a href="#scenery">景点</a>
+        <a href="#food">美食</a>
+        <a href="#message">城市寄语</a>
+        <a href="#footer">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ ② 首屏 Banner ============ -->
+  <!-- banner 作为 flex 容器，让文字盒子水平+垂直居中 -->
+  <section class="banner" id="banner">
+    <div class="banner-mask"></div>
+    <!-- 文字盒子：flex 列方向排列并居中 -->
+    <div class="banner-content">
+      <p class="banner-eyebrow">天府之国 · 休闲之都</p>
+      <h1 class="banner-title">安逸成都</h1>
+      <p class="banner-desc">一座来了就不想走的城市，熊猫、古街、三国、火锅，尽在蓉城。</p>
+      <a class="banner-btn" href="#scenery">开启旅程</a>
+    </div>
+  </section>
+
+  <!-- ============ ③ 景点推荐模块 ============ -->
+  <!-- section 语义化标签 -->
+  <section class="section" id="scenery">
+    <div class="container">
+      <!-- 标题 -->
+      <div class="section-head">
+        <h2 class="section-title">必游景点</h2>
+        <p class="section-subtitle">在宽窄巷子里慢下来，感受蓉城的烟火气</p>
+      </div>
+
+      <!-- 景点卡片容器：flex + flex-wrap 自动换行 -->
+      <div class="card-grid">
+        <!-- 卡片固定尺寸 flex:0 0 240px，不放大不缩小 -->
+        <article class="card">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/panda/480/320" alt="天府熊猫基地" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">天府熊猫基地</h3>
+            <p class="card-text">近距离观赏憨态可掬的大熊猫，感受天府之国的国宝魅力。</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/kuanzhai/480/320" alt="宽窄巷子" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">宽窄巷子</h3>
+            <p class="card-text">青砖黛瓦，老成都的生活缩影，宽窄之间自有天地。</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/jinli/480/320" alt="锦里古街" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">锦里古街</h3>
+            <p class="card-text">红灯笼下的川西民俗长街，一步一景，小吃飘香。</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/wuhouci/480/320" alt="武侯祠" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">武侯祠</h3>
+            <p class="card-text">三国文化圣地，红墙竹影，寻一段悠悠历史。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ④ 特色美食板块 ============ -->
+  <!-- 与景点布局结构一致：卡片容器 flex + wrap -->
+  <section class="section section-alt" id="food">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">成都味道</h2>
+        <p class="section-subtitle">麻辣鲜香，舌尖上的安逸</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/hotpot/480/320" alt="成都火锅" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">火锅</h3>
+            <p class="card-text">牛油翻滚，麻辣激荡，围炉而坐是成都人的热情。</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/chuanwei/480/320" alt="川味小吃" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">川味小吃</h3>
+            <p class="card-text">钟水饺、龙抄手、担担面，街巷里藏着地道滋味。</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/tea/480/320" alt="盖碗茶" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">盖碗茶</h3>
+            <p class="card-text">一盏盖碗茶，摆龙门阵，慢享成都的悠闲时光。</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/xiangchuan/480/320" alt="香辣川菜" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">香辣川菜</h3>
+            <p class="card-text">麻婆豆腐、回锅肉，一菜一格，百菜百味。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ⑤ 城市寄语板块 ============ -->
+  <!-- 文字居中 -->
+  <section class="message" id="message">
+    <div class="container message-inner">
+      <h2 class="message-title">慢下来，才懂成都</h2>
+      <p class="message-text">在茶馆里听一段评书，在巷子里闻一阵椒香。<br />这座城市，把日子过成了诗。</p>
+    </div>
+  </section>
+
+  <!-- ============ ⑥ footer 页脚 ============ -->
+  <!-- 页脚 flex 均分三栏，每栏 flex:1 平分空间 -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <h4>地址</h4>
+        <p>四川省成都市青羊区<br />文旅宣传中心</p>
+      </div>
+      <div class="footer-col">
+        <h4>联系</h4>
+        <p>电话：028-1234 5678<br />邮箱：hello@chengdu.cn</p>
+      </div>
+      <div class="footer-col">
+        <h4>公众号</h4>
+        <p>扫码关注「安逸成都」<br />获取更多旅行攻略</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 安逸成都 · 成都文旅宣传 | 用 Flex 布局打造</p>
+  </footer>
+
+</body>
+</html>

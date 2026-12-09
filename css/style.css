@@ -1,0 +1,441 @@
+/* =========================================================
+   安逸成都 —— 成都文旅宣传页样式
+   核心排版全部使用 Flex 弹性布局，禁止 float，不用 Grid
+   配色：主色 #008B74（青绿），辅助色 #F27C38（暖橙），底色浅米白
+   ========================================================= */
+
+/* ---------- 基础重置 ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* 盒模型：宽高包含内边距和边框，便于 flex 计算 */
+}
+
+:root {
+  --primary: #008B74;      /* 主色：青绿 */
+  --primary-dark: #006B59; /* 主色加深：hover 用 */
+  --accent: #F27C38;       /* 辅助色：暖橙 */
+  --accent-dark: #d8621f;  /* 辅助色加深 */
+  --bg: #FDFBF5;           /* 底色：浅米白 */
+  --card-bg: #FFFFFF;      /* 卡片背景 */
+  --text: #2f3b38;         /* 正文色 */
+  --text-light: #6b7a76;   /* 次要文字 */
+  --radius: 14px;          /* 统一圆角 */
+}
+
+html {
+  scroll-behavior: smooth; /* 锚点平滑滚动 */
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 图片等比填充，避免卡片内变形 */
+}
+
+/* ---------- 通用容器 ---------- */
+.container {
+  width: min(1180px, 92%); /* 页面内容最大宽度，两侧留白 */
+  margin: 0 auto;
+}
+
+/* =========================================================
+   ① 顶部导航
+   知识点：display:flex 建立弹性容器
+           justify-content:space-between 主轴两端对齐
+           align-items:center 侧轴垂直居中
+   ========================================================= */
+.site-header {
+  background: var(--card-bg);
+  box-shadow: 0 2px 12px rgba(0, 139, 116, 0.08);
+  position: sticky; /* 吸顶导航 */
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;              /* 主轴=水平，侧轴=垂直 */
+  justify-content: space-between; /* 主轴两端对齐：logo 左、菜单右 */
+  align-items: center;        /* 侧轴垂直居中 */
+  min-height: 72px;
+}
+
+/* logo 内部也是 flex，图标与文字水平排列并居中 */
+.logo {
+  display: flex;
+  align-items: center;       /* 侧轴居中：图标与文字对齐 */
+  gap: 10px;                 /* flex 子项间距 */
+}
+
+.logo-mark {
+  display: flex;             /* 用 flex 让单字在圆形内水平垂直居中 */
+  align-items: center;
+  justify-content: center;   /* 主轴居中 */
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+/* 导航菜单：flex 横向排列，垂直居中 */
+.main-nav {
+  display: flex;              /* 主轴水平排列菜单项 */
+  align-items: center;        /* 侧轴居中 */
+  gap: 28px;                  /* 菜单项之间的间距（替代 margin） */
+}
+
+.main-nav a {
+  font-size: 15px;
+  color: var(--text);
+  padding: 6px 0;
+  position: relative;
+  transition: color 0.25s;
+}
+
+.main-nav a:hover {
+  color: var(--primary);
+}
+
+/* 下划线 hover 效果 */
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.25s;
+}
+
+.main-nav a:hover::after {
+  width: 100%;
+}
+
+/* =========================================================
+   ② 首屏 Banner
+   知识点：容器 display:flex + 双向居中
+           justify-content:center 主轴(水平)居中
+           align-items:center 侧轴(垂直)居中
+   ========================================================= */
+.banner {
+  position: relative;
+  min-height: 520px;
+  /* 背景图用 picsum 占位图，营造大图氛围 */
+  background: url("https://picsum.photos/seed/chengdu-banner/1600/700") center/cover no-repeat;
+  display: flex;              /* 建立 flex 容器 */
+  justify-content: center;    /* 主轴居中：文字盒子水平居中 */
+  align-items: center;        /* 侧轴居中：文字盒子垂直居中 */
+  text-align: center;
+  overflow: hidden;
+}
+
+/* 半透明遮罩，让文字更清晰（绝对定位，不参与 flex 流） */
+.banner-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(0, 107, 89, 0.78), rgba(242, 124, 56, 0.55));
+}
+
+/* 文字盒子：flex 列方向排列，内部各项居中 */
+.banner-content {
+  position: relative;         /* 提升层级，覆盖在遮罩之上 */
+  z-index: 1;
+  display: flex;
+  flex-direction: column;    /* 主轴改为垂直方向 */
+  align-items: center;        /* 侧轴(此时为水平)居中 */
+  justify-content: center;    /* 主轴(垂直)居中 */
+  gap: 18px;                  /* 各文字块间距 */
+  color: #fff;
+  padding: 20px;
+}
+
+.banner-eyebrow {
+  font-size: 16px;
+  letter-spacing: 6px;
+  opacity: 0.9;
+}
+
+.banner-title {
+  font-size: clamp(48px, 8vw, 88px); /* 响应式字号 */
+  font-weight: 800;
+  letter-spacing: 8px;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.banner-desc {
+  max-width: 620px;
+  font-size: 18px;
+  opacity: 0.95;
+}
+
+/* 按钮用 flex 让文字居中 */
+.banner-btn {
+  display: inline-flex;
+  align-items: center;       /* 侧轴居中 */
+  justify-content: center;   /* 主轴居中 */
+  margin-top: 10px;
+  padding: 12px 34px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 16px;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.banner-btn:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px); /* 轻微上浮 */
+}
+
+/* =========================================================
+   ③/④ 景点 & 美食 区块
+   知识点：卡片容器 flex-flow:row wrap 主轴水平+自动换行
+           gap 设置卡片间距
+           卡片 flex:0 0 240px 不放大不缩小、基准宽 240px
+   ========================================================= */
+.section {
+  padding: 72px 0;
+}
+
+.section-alt {
+  background: #F4F1E8; /* 与上一区块做明暗区分 */
+}
+
+/* 区块标题：flex 列方向 + 居中 */
+.section-head {
+  display: flex;
+  flex-direction: column;    /* 主轴垂直 */
+  align-items: center;        /* 侧轴(水平)居中 */
+  gap: 10px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 34px;
+  color: var(--primary-dark);
+  position: relative;
+  padding-bottom: 12px;
+}
+
+/* 标题下方的短横线装饰 */
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.section-subtitle {
+  color: var(--text-light);
+  font-size: 15px;
+}
+
+/* 卡片容器：flex + 自动换行 */
+.card-grid {
+  display: flex;              /* 建立弹性容器 */
+  flex-flow: row wrap;        /* flex-direction:row + flex-wrap:wrap 主轴水平、自动换行 */
+  gap: 24px;                  /* 卡片之间的行、列间距 */
+  justify-content: center;    /* 主轴居中：卡片整体居中排列 */
+}
+
+/* 卡片：不放大不缩小，基准宽 240px */
+.card {
+  flex: 0 0 240px;            /* flex 简写：grow=0 shrink=0 basis=240px */
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s, box-shadow 0.25s; /* hover 上浮过渡 */
+}
+
+.card:hover {
+  transform: translateY(-6px);              /* 轻微上浮 */
+  box-shadow: 0 14px 30px rgba(0, 107, 89, 0.18); /* 加深阴影 */
+}
+
+.card-img {
+  height: 150px;
+  overflow: hidden;
+}
+
+.card-img img {
+  transition: transform 0.4s; /* 图片放大过渡 */
+}
+
+.card:hover .card-img img {
+  transform: scale(1.08); /* hover 图片轻微放大 */
+}
+
+/* 卡片文字区：flex 列方向排列 */
+.card-body {
+  display: flex;
+  flex-direction: column;    /* 主轴垂直 */
+  gap: 8px;
+  padding: 18px;
+}
+
+.card-title {
+  font-size: 18px;
+  color: var(--primary-dark);
+}
+
+.card-text {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* =========================================================
+   ⑤ 城市寄语
+   知识点：flex 双向居中
+   ========================================================= */
+.message {
+  background: linear-gradient(120deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  padding: 76px 0;
+  text-align: center;
+}
+
+.message-inner {
+  display: flex;              /* flex 容器 */
+  flex-direction: column;     /* 主轴垂直 */
+  align-items: center;        /* 侧轴(水平)居中 */
+  justify-content: center;    /* 主轴(垂直)居中 */
+  gap: 18px;
+}
+
+.message-title {
+  font-size: 34px;
+  letter-spacing: 3px;
+}
+
+.message-text {
+  font-size: 17px;
+  opacity: 0.92;
+  line-height: 2;
+}
+
+/* =========================================================
+   ⑥ 页脚
+   知识点：三栏 flex:1 平分空间，垂直居中
+   ========================================================= */
+.site-footer {
+  background: #1f2d2a;
+  color: #cfd8d5;
+  padding: 48px 0 24px;
+}
+
+/* 页脚三栏容器：flex 横向均分 */
+.footer-inner {
+  display: flex;              /* 建立 flex 容器 */
+  justify-content: space-between; /* 主轴两端分布 */
+  gap: 30px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 每栏 flex:1 平分剩余空间 */
+.footer-col {
+  flex: 1;                    /* flex 简写：等比放大缩小，基准 0 */
+  display: flex;              /* 栏内 flex 列排列 */
+  flex-direction: column;
+  align-items: center;        /* 侧轴(水平)居中 */
+  justify-content: center;    /* 主轴(垂直)居中 */
+  gap: 8px;
+  text-align: center;
+}
+
+.footer-col h4 {
+  font-size: 16px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.footer-col p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 20px;
+  opacity: 0.7;
+}
+
+/* =========================================================
+   ⑦ 响应式适配（简单媒体查询，仅调整布局）
+   ========================================================= */
+@media (max-width: 720px) {
+  /* 导航换行：菜单自身允许换行并居中 */
+  .header-inner {
+    flex-wrap: wrap;          /* 允许换行：窄屏时菜单掉到第二行 */
+    justify-content: center;  /* 主轴居中 */
+    gap: 10px;
+    padding: 12px 0;
+  }
+
+  .main-nav {
+    flex-wrap: wrap;          /* 菜单项自动换行 */
+    justify-content: center;  /* 主轴居中 */
+    gap: 16px;                /* 缩小菜单间距 */
+  }
+
+  .banner {
+    min-height: 420px;
+  }
+
+  .banner-title {
+    letter-spacing: 4px;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  /* 卡片在窄屏下占满一行 */
+  .card {
+    flex: 1 1 100%;           /* flex 简写：可放大，基准 100% 宽度 */
+    max-width: 340px;
+  }
+
+  /* 页脚三栏改为纵向堆叠 */
+  .footer-inner {
+    flex-direction: column;   /* 主轴改为垂直 */
+    align-items: center;      /* 侧轴(水平)居中 */
+    gap: 24px;
+  }
+
+  .footer-col {
+    flex: 0 0 auto;           /* 不参与等分，按内容高度 */
+  }
+}
